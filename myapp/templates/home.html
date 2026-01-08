@@ -1,0 +1,103 @@
+
+<html>
+<head>
+    <title>Student form</title>
+
+<style>
+    body {
+        background-color: skyblue;
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+
+    table {
+        border-collapse: collapse;
+        margin-top: 15px;
+        width: 80%;
+        background-color: white;
+    }
+
+    th, td {
+        border: 1px solid black;
+        padding: 8px 12px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+</style>
+</head>
+<body>
+
+
+
+
+
+<h2>Student Form</h2>
+
+
+{% if messages %}
+    {% for message in messages %}
+        <p style="color: green; font-weight: bold;">
+            {{ message }}
+        </p>
+    {% endfor %}
+{% endif %}
+
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Name">
+    <input type="email" name="email" placeholder="Email">
+    <input type="text" name="phone_number" placeholder="Phone Number">
+    <input type="number" name="percentage" placeholder="Percentage">
+    <input type="file" name="image">
+    <button type="submit">Save</button>
+</form>
+
+<h3>Saved Data</h3>
+
+
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone No</th>
+        <th>%</th> 
+        <th>Image</th>
+        <th>Edit</th>
+    </tr>
+
+    {% for contact in contacts %}
+    <tr>
+        <td>{{ contact.name }}</td>
+        <td>{{ contact.email }}</td>
+        <td>{{ contact.phone_number }}</td>
+        <td>{{ contact.percentage }}</td>
+        <td>
+            {% if contact.image %}
+                <img src="{{ contact.image.url }}" width="80">
+            {% else %}
+                No Image
+            {% endif %}
+        </td>
+        <td>
+            <a href="{% url 'edit_contact' contact.id %}">
+            <button>Edit</button>
+            </a>
+        </td>
+        
+
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

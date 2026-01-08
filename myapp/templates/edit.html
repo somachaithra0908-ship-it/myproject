@@ -1,0 +1,23 @@
+<html>
+<head>
+    <title>Edit Student</title>
+</head>
+<body>
+
+<h2>Edit Student</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="text" name="name" value="{{ contact.name }}">
+    <input type="email" name="email" value="{{ contact.email }}">
+    <input type="text" name="phone_number" value="{{ contact.phone_number }}">
+    <input type="number" name="percentage" value="{{ contact.percentage }}">
+
+    <input type="file" name="image">
+    <br><br>
+
+    <button type="submit">Update</button>
+</form>
+
+</body>
+</html>
